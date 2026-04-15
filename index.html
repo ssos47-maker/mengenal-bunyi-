@@ -1,0 +1,658 @@
+<!doctype html>
+<html lang="id" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mengenal Jenis Bunyi</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.263.0/dist/umd/lucide.min.js"></script>
+  <script src="/_sdk/element_sdk.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;700;800&amp;family=Nunito:wght@400;600;700;800&amp;display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { height: 100%; }
+    body { font-family: 'Nunito', sans-serif; }
+
+    @keyframes bounceIn {
+      0% { transform: scale(0.3); opacity: 0; }
+      50% { transform: scale(1.08); }
+      70% { transform: scale(0.95); }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+    @keyframes wiggle {
+      0%, 100% { transform: rotate(0deg); }
+      25% { transform: rotate(-8deg); }
+      75% { transform: rotate(8deg); }
+    }
+    @keyframes popIn {
+      0% { transform: scale(0); opacity: 0; }
+      80% { transform: scale(1.1); }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    @keyframes sparkle {
+      0%, 100% { opacity: 0; transform: scale(0) rotate(0deg); }
+      50% { opacity: 1; transform: scale(1) rotate(180deg); }
+    }
+    @keyframes slideUp {
+      from { transform: translateY(30px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+    @keyframes pulse-ring {
+      0% { transform: scale(1); opacity: 0.6; }
+      100% { transform: scale(1.4); opacity: 0; }
+    }
+    @keyframes celebrateShake {
+      0%, 100% { transform: rotate(0); }
+      10% { transform: rotate(-12deg) scale(1.1); }
+      20% { transform: rotate(12deg) scale(1.1); }
+      30% { transform: rotate(-8deg); }
+      40% { transform: rotate(8deg); }
+      50% { transform: rotate(0) scale(1.05); }
+    }
+
+    .animate-bounce-in { animation: bounceIn 0.6s ease-out forwards; }
+    .animate-float { animation: float 3s ease-in-out infinite; }
+    .animate-wiggle { animation: wiggle 0.5s ease-in-out; }
+    .animate-pop-in { animation: popIn 0.4s ease-out forwards; }
+    .animate-slide-up { animation: slideUp 0.5s ease-out forwards; }
+    .animate-celebrate { animation: celebrateShake 0.8s ease-in-out; }
+
+    .instrument-card {
+      transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+      cursor: pointer;
+      position: relative;
+    }
+    .instrument-card:hover {
+      transform: translateY(-6px) scale(1.03);
+    }
+    .instrument-card:active {
+      transform: scale(0.96);
+    }
+    .instrument-card.playing {
+      animation: wiggle 0.3s ease-in-out 3;
+    }
+    .instrument-card.playing .pulse-effect {
+      animation: pulse-ring 0.8s ease-out infinite;
+    }
+
+    .option-btn {
+      transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+    }
+    .option-btn:hover { transform: scale(1.06); }
+    .option-btn:active { transform: scale(0.94); }
+    .option-btn.correct {
+      animation: celebrateShake 0.8s ease-in-out;
+    }
+    .option-btn.wrong {
+      animation: wiggle 0.4s ease-in-out;
+    }
+
+    .star-container { position: relative; display: inline-block; }
+
+    .category-tab {
+      transition: all 0.3s ease;
+      cursor: pointer;
+      position: relative;
+    }
+    .category-tab:hover { transform: translateY(-2px); }
+    .category-tab.active::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 20%;
+      width: 60%;
+      height: 4px;
+      border-radius: 4px;
+    }
+
+    .confetti-piece {
+      position: fixed;
+      width: 10px;
+      height: 10px;
+      border-radius: 2px;
+      pointer-events: none;
+      z-index: 100;
+    }
+  </style>
+  <style>body { box-sizing: border-box; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+ </head>
+ <body class="h-full">
+  <div id="app-wrapper" class="h-full w-full overflow-auto" style="background: linear-gradient(135deg, #FFF9E6 0%, #FFE8F0 30%, #E8F4FD 60%, #F0FFF0 100%);"><!-- Header -->
+   <header class="text-center pt-6 pb-4 px-4" role="banner">
+    <div class="animate-bounce-in">
+     <h1 id="main-title" class="text-3xl md:text-4xl font-extrabold" style="font-family: 'Baloo 2', cursive; color: #FF6B35;">🎵 Mengenal Jenis Bunyi 🎵</h1>
+     <p id="subtitle" class="text-base md:text-lg font-semibold mt-1" style="color: #7B68EE;">Kelas 1 SD</p>
+    </div><!-- Score -->
+    <div class="flex justify-center gap-4 mt-3 animate-slide-up" style="animation-delay: 0.2s;">
+     <div class="bg-white rounded-2xl px-5 py-2 shadow-md flex items-center gap-2" style="border: 3px solid #FFD700;"><span style="font-size: 1.3rem;">⭐</span> <span id="score-display" class="font-extrabold text-lg" style="color: #FF6B35;">0</span> <span class="font-semibold text-sm" style="color: #888;">/10</span>
+     </div>
+    </div>
+   </header>
+   <main class="max-w-5xl mx-auto px-4 pb-8" role="main"><!-- Category Tabs -->
+    <nav class="flex flex-wrap justify-center gap-2 md:gap-3 mb-6" role="tablist" aria-label="Kategori bunyi"><button onclick="switchCategory('pukul')" id="tab-pukul" class="category-tab active bg-white rounded-full px-4 py-2 font-bold text-sm md:text-base shadow-md" style="border: 3px solid #FF6B35; color: #FF6B35;" role="tab" aria-selected="true"> 🥁 Dipukul </button> <button onclick="switchCategory('petik')" id="tab-petik" class="category-tab bg-white rounded-full px-4 py-2 font-bold text-sm md:text-base shadow-md" style="border: 3px solid #7B68EE; color: #7B68EE;" role="tab" aria-selected="false"> 🎸 Dipetik </button> <button onclick="switchCategory('tiup')" id="tab-tiup" class="category-tab bg-white rounded-full px-4 py-2 font-bold text-sm md:text-base shadow-md" style="border: 3px solid #2ECC71; color: #2ECC71;" role="tab" aria-selected="false"> 🎺 Ditiup </button> <button onclick="switchCategory('gesek')" id="tab-gesek" class="category-tab bg-white rounded-full px-4 py-2 font-bold text-sm md:text-base shadow-md" style="border: 3px solid #E91E90; color: #E91E90;" role="tab" aria-selected="false"> 🎻 Digesek </button> <button onclick="switchCategory('kuis')" id="tab-kuis" class="category-tab bg-white rounded-full px-4 py-2 font-bold text-sm md:text-base shadow-md" style="border: 3px solid #F39C12; color: #F39C12;" role="tab" aria-selected="false"> 🧩 Kuis </button>
+    </nav><!-- Content Area -->
+    <div id="content-area"></div>
+   </main><!-- Feedback Toast -->
+   <div id="feedback-toast" class="fixed top-4 left-1/2 -translate-x-1/2 z-50 rounded-2xl px-6 py-3 font-bold text-white text-lg shadow-xl hidden" style="font-family: 'Baloo 2', cursive;"></div>
+  </div>
+  <script>
+    // ─── Audio Context ───
+    let audioCtx = null;
+    function getAudioCtx() {
+      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      return audioCtx;
+    }
+
+    // ─── Sound Synthesis ───
+    function playSound(type, instrument) {
+      const ctx = getAudioCtx();
+      const now = ctx.currentTime;
+
+      if (type === 'pukul') {
+        if (instrument === 'drum') {
+          // Bass drum
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(150, now);
+          osc.frequency.exponentialRampToValueAtTime(40, now + 0.3);
+          gain.gain.setValueAtTime(0.8, now);
+          gain.gain.exponentialRampToValueAtTime(0.01, now + 0.4);
+          osc.connect(gain).connect(ctx.destination);
+          osc.start(now); osc.stop(now + 0.4);
+          // Noise hit
+          const buf = ctx.createBuffer(1, ctx.sampleRate * 0.1, ctx.sampleRate);
+          const d = buf.getChannelData(0);
+          for (let i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i/d.length, 3);
+          const src = ctx.createBufferSource();
+          const g2 = ctx.createGain();
+          src.buffer = buf; g2.gain.setValueAtTime(0.5, now);
+          src.connect(g2).connect(ctx.destination);
+          src.start(now);
+        } else if (instrument === 'triangle') {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(880, now);
+          gain.gain.setValueAtTime(0.3, now);
+          gain.gain.exponentialRampToValueAtTime(0.01, now + 1.5);
+          osc.connect(gain).connect(ctx.destination);
+          osc.start(now); osc.stop(now + 1.5);
+          // Harmonics
+          const osc2 = ctx.createOscillator();
+          const g2 = ctx.createGain();
+          osc2.type = 'sine'; osc2.frequency.value = 1760;
+          g2.gain.setValueAtTime(0.15, now);
+          g2.gain.exponentialRampToValueAtTime(0.01, now + 1);
+          osc2.connect(g2).connect(ctx.destination);
+          osc2.start(now); osc2.stop(now + 1);
+        } else if (instrument === 'xylophone') {
+          [523, 659, 784].forEach((f, i) => {
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = 'sine';
+            osc.frequency.value = f;
+            gain.gain.setValueAtTime(0.4, now + i * 0.15);
+            gain.gain.exponentialRampToValueAtTime(0.01, now + i * 0.15 + 0.6);
+            osc.connect(gain).connect(ctx.destination);
+            osc.start(now + i * 0.15); osc.stop(now + i * 0.15 + 0.6);
+          });
+        }
+      } else if (type === 'petik') {
+        const freq = instrument === 'guitar' ? 330 : instrument === 'ukulele' ? 440 : 262;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'triangle';
+        osc.frequency.value = freq;
+        gain.gain.setValueAtTime(0.5, now);
+        gain.gain.exponentialRampToValueAtTime(0.01, now + 0.8);
+        osc.connect(gain).connect(ctx.destination);
+        osc.start(now); osc.stop(now + 0.8);
+        // Second harmonic
+        const o2 = ctx.createOscillator();
+        const g2 = ctx.createGain();
+        o2.type = 'sine'; o2.frequency.value = freq * 2;
+        g2.gain.setValueAtTime(0.2, now);
+        g2.gain.exponentialRampToValueAtTime(0.01, now + 0.5);
+        o2.connect(g2).connect(ctx.destination);
+        o2.start(now); o2.stop(now + 0.5);
+      } else if (type === 'tiup') {
+        const freq = instrument === 'flute' ? 784 : instrument === 'trumpet' ? 466 : 262;
+        const waveType = instrument === 'flute' ? 'sine' : 'sawtooth';
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = waveType;
+        osc.frequency.value = freq;
+        osc.frequency.setValueAtTime(freq * 0.98, now);
+        osc.frequency.linearRampToValueAtTime(freq, now + 0.1);
+        gain.gain.setValueAtTime(0, now);
+        gain.gain.linearRampToValueAtTime(0.35, now + 0.1);
+        gain.gain.setValueAtTime(0.35, now + 0.6);
+        gain.gain.exponentialRampToValueAtTime(0.01, now + 0.9);
+        osc.connect(gain).connect(ctx.destination);
+        osc.start(now); osc.stop(now + 0.9);
+      } else if (type === 'gesek') {
+        const freq = instrument === 'violin' ? 660 : instrument === 'cello' ? 220 : 440;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sawtooth';
+        osc.frequency.value = freq;
+        // Vibrato
+        const lfo = ctx.createOscillator();
+        const lfoGain = ctx.createGain();
+        lfo.frequency.value = 5; lfoGain.gain.value = 4;
+        lfo.connect(lfoGain).connect(osc.frequency);
+        lfo.start(now);
+        gain.gain.setValueAtTime(0, now);
+        gain.gain.linearRampToValueAtTime(0.25, now + 0.15);
+        gain.gain.setValueAtTime(0.25, now + 0.8);
+        gain.gain.exponentialRampToValueAtTime(0.01, now + 1.2);
+        osc.connect(gain).connect(ctx.destination);
+        osc.start(now); osc.stop(now + 1.2); lfo.stop(now + 1.2);
+      }
+    }
+
+    function playCorrectSound() {
+      const ctx = getAudioCtx();
+      const now = ctx.currentTime;
+      [523, 659, 784].forEach((f, i) => {
+        const o = ctx.createOscillator();
+        const g = ctx.createGain();
+        o.type = 'sine'; o.frequency.value = f;
+        g.gain.setValueAtTime(0.3, now + i*0.12);
+        g.gain.exponentialRampToValueAtTime(0.01, now + i*0.12 + 0.3);
+        o.connect(g).connect(ctx.destination);
+        o.start(now + i*0.12); o.stop(now + i*0.12 + 0.3);
+      });
+    }
+    function playWrongSound() {
+      const ctx = getAudioCtx();
+      const now = ctx.currentTime;
+      const o = ctx.createOscillator();
+      const g = ctx.createGain();
+      o.type = 'square'; o.frequency.value = 180;
+      g.gain.setValueAtTime(0.2, now);
+      g.gain.exponentialRampToValueAtTime(0.01, now + 0.3);
+      o.connect(g).connect(ctx.destination);
+      o.start(now); o.stop(now + 0.3);
+    }
+
+    // ─── Data ───
+    const instruments = {
+      pukul: {
+        color: '#FF6B35', bg: '#FFF0E8',
+        items: [
+          { id: 'drum', name: 'Gendang', emoji: '🥁', desc: 'Dipukul dengan tangan atau stik', fact: 'Gendang menghasilkan bunyi rendah dan berat' },
+          { id: 'triangle', name: 'Triangel', emoji: '🔺', desc: 'Dipukul dengan tongkat kecil', fact: 'Triangel berbentuk segitiga dari logam' },
+          { id: 'xylophone', name: 'Xilofon', emoji: '🎹', desc: 'Dipukul dengan pemukul kayu', fact: 'Xilofon punya bilah kayu berwarna-warni' }
+        ]
+      },
+      petik: {
+        color: '#7B68EE', bg: '#F0ECFF',
+        items: [
+          { id: 'guitar', name: 'Gitar', emoji: '🎸', desc: 'Dipetik dengan jari atau pick', fact: 'Gitar punya 6 senar' },
+          { id: 'ukulele', name: 'Ukulele', emoji: '🪕', desc: 'Dipetik dengan jari', fact: 'Ukulele lebih kecil dari gitar, punya 4 senar' },
+          { id: 'harp', name: 'Harpa', emoji: '🎵', desc: 'Dipetik dengan dua tangan', fact: 'Harpa punya banyak senar yang indah' }
+        ]
+      },
+      tiup: {
+        color: '#2ECC71', bg: '#E8FFF0',
+        items: [
+          { id: 'flute', name: 'Seruling', emoji: '🎶', desc: 'Ditiup sambil menutup lubang', fact: 'Seruling terbuat dari bambu atau logam' },
+          { id: 'trumpet', name: 'Terompet', emoji: '🎺', desc: 'Ditiup dengan bibir bergetar', fact: 'Terompet menghasilkan bunyi yang nyaring' },
+          { id: 'harmonica', name: 'Harmonika', emoji: '🎼', desc: 'Ditiup dan dihisap', fact: 'Harmonika kecil tapi bisa menghasilkan banyak nada' }
+        ]
+      },
+      gesek: {
+        color: '#E91E90', bg: '#FFF0F8',
+        items: [
+          { id: 'violin', name: 'Biola', emoji: '🎻', desc: 'Digesek dengan busur', fact: 'Biola menghasilkan bunyi tinggi dan merdu' },
+          { id: 'cello', name: 'Selo', emoji: '🎻', desc: 'Digesek, lebih besar dari biola', fact: 'Selo dimainkan sambil duduk' },
+          { id: 'rebab', name: 'Rebab', emoji: '🎵', desc: 'Digesek, alat musik tradisional', fact: 'Rebab adalah alat musik tradisional Indonesia' }
+        ]
+      }
+    };
+
+    let currentCategory = 'pukul';
+    let score = 0;
+    let quizQuestions = [];
+    let currentQuizIndex = 0;
+    let quizAnswered = false;
+
+    // ─── Category Rendering ───
+    function switchCategory(cat) {
+      currentCategory = cat;
+      document.querySelectorAll('.category-tab').forEach(t => t.classList.remove('active'));
+      document.getElementById('tab-' + cat).classList.add('active');
+      document.querySelectorAll('.category-tab').forEach(t => t.setAttribute('aria-selected', 'false'));
+      document.getElementById('tab-' + cat).setAttribute('aria-selected', 'true');
+
+      if (cat === 'kuis') {
+        startQuiz();
+      } else {
+        renderCategory(cat);
+      }
+    }
+
+    function renderCategory(cat) {
+      const data = instruments[cat];
+      const area = document.getElementById('content-area');
+
+      let html = `
+        <div class="text-center mb-4 animate-slide-up">
+          <div class="inline-block rounded-2xl px-5 py-2 font-bold text-white text-lg" style="background: ${data.color}; font-family: 'Baloo 2', cursive;">
+            Alat Musik yang ${cat === 'pukul' ? 'Dipukul 🖐️' : cat === 'petik' ? 'Dipetik 🤏' : cat === 'tiup' ? 'Ditiup 💨' : 'Digesek 🎻'}
+          </div>
+          <p class="text-sm mt-2 font-semibold" style="color: #888;">Klik alat musik untuk mendengar bunyinya! 🔊</p>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+      `;
+
+      data.items.forEach((item, i) => {
+        html += `
+          <div class="instrument-card rounded-3xl p-5 text-center shadow-lg animate-pop-in" id="card-${item.id}"
+               style="background: ${data.bg}; border: 4px solid ${data.color}; animation-delay: ${i * 0.12}s; opacity: 0;"
+               onclick="playInstrument('${cat}', '${item.id}')">
+            <div class="pulse-effect absolute inset-0 rounded-3xl" style="border: 3px solid ${data.color}; opacity: 0;"></div>
+            <div class="text-6xl mb-3 animate-float" style="animation-delay: ${i * 0.5}s;">${item.emoji}</div>
+            <h3 class="text-xl font-extrabold mb-1" style="font-family: 'Baloo 2', cursive; color: ${data.color};">${item.name}</h3>
+            <p class="text-sm font-semibold mb-3" style="color: #666;">${item.desc}</p>
+            <div class="rounded-xl px-3 py-2 text-xs font-bold" style="background: ${data.color}22; color: ${data.color};">
+              💡 ${item.fact}
+            </div>
+            <button class="mt-3 rounded-full px-5 py-2 text-white font-bold text-sm shadow-md hover:shadow-lg transition-shadow"
+                    style="background: ${data.color};" aria-label="Dengarkan bunyi ${item.name}">
+              🔊 Dengarkan
+            </button>
+          </div>
+        `;
+      });
+
+      html += '</div>';
+
+      // Options section
+      html += `
+        <div class="mt-6 animate-slide-up" style="animation-delay: 0.4s;">
+          <div class="bg-white rounded-3xl p-5 shadow-lg" style="border: 3px dashed ${data.color};">
+            <h3 class="text-center font-extrabold text-lg mb-3" style="font-family: 'Baloo 2', cursive; color: ${data.color};">
+              🎯 Pilih Cara Memainkan yang Benar!
+            </h3>
+            <div id="mini-quiz-area">
+              ${renderMiniQuiz(cat)}
+            </div>
+          </div>
+        </div>
+      `;
+
+      area.innerHTML = html;
+    }
+
+    function renderMiniQuiz(cat) {
+      const data = instruments[cat];
+      const item = data.items[Math.floor(Math.random() * data.items.length)];
+      const correctWay = cat === 'pukul' ? 'Dipukul' : cat === 'petik' ? 'Dipetik' : cat === 'tiup' ? 'Ditiup' : 'Digesek';
+      const options = ['Dipukul', 'Dipetik', 'Ditiup', 'Digesek'].sort(() => Math.random() - 0.5);
+      const emojis = { 'Dipukul': '🖐️', 'Dipetik': '🤏', 'Ditiup': '💨', 'Digesek': '🎻' };
+      const colors = { 'Dipukul': '#FF6B35', 'Dipetik': '#7B68EE', 'Ditiup': '#2ECC71', 'Digesek': '#E91E90' };
+
+      let html = `
+        <p class="text-center text-base font-bold mb-4" style="color: #555;">
+          Bagaimana cara memainkan <span style="color: ${data.color}; font-size: 1.1em;">${item.emoji} ${item.name}</span>?
+        </p>
+        <div class="grid grid-cols-2 gap-3 max-w-md mx-auto">
+      `;
+      options.forEach(opt => {
+        html += `
+          <button class="option-btn rounded-2xl px-4 py-3 font-bold text-white text-sm shadow-md"
+                  style="background: ${colors[opt]};"
+                  onclick="checkMiniAnswer(this, '${opt}', '${correctWay}', '${cat}')"
+                  aria-label="${opt}">
+            ${emojis[opt]} ${opt}
+          </button>
+        `;
+      });
+      html += '</div><div id="mini-feedback" class="text-center mt-3 font-bold text-sm"></div>';
+      return html;
+    }
+
+    let miniQuizLocked = false;
+    function checkMiniAnswer(btn, selected, correct, cat) {
+      if (miniQuizLocked) return;
+      miniQuizLocked = true;
+      const fb = document.getElementById('mini-feedback');
+      if (selected === correct) {
+        btn.classList.add('correct');
+        btn.style.boxShadow = '0 0 20px rgba(46,204,113,0.6)';
+        fb.innerHTML = '<span style="color: #2ECC71;">✅ Benar sekali! Hebat! 🎉</span>';
+        playCorrectSound();
+        score++;
+        updateScore();
+      } else {
+        btn.classList.add('wrong');
+        btn.style.background = '#ccc';
+        fb.innerHTML = `<span style="color: #E74C3C;">❌ Belum tepat! Jawabannya: ${correct}</span>`;
+        playWrongSound();
+      }
+      setTimeout(() => {
+        miniQuizLocked = false;
+        document.getElementById('mini-quiz-area').innerHTML = renderMiniQuiz(cat);
+      }, 1800);
+    }
+
+    function playInstrument(type, id) {
+      const card = document.getElementById('card-' + id);
+      card.classList.add('playing');
+      playSound(type, id);
+      setTimeout(() => card.classList.remove('playing'), 1200);
+    }
+
+    function updateScore() {
+      document.getElementById('score-display').textContent = score;
+    }
+
+    // ─── Quiz Mode ───
+    function startQuiz() {
+      quizQuestions = [];
+      currentQuizIndex = 0;
+      const allItems = [];
+      Object.keys(instruments).forEach(cat => {
+        instruments[cat].items.forEach(item => {
+          allItems.push({ ...item, category: cat });
+        });
+      });
+      // Pick 5 random
+      const shuffled = allItems.sort(() => Math.random() - 0.5).slice(0, 5);
+      shuffled.forEach(item => {
+        const correctWay = item.category === 'pukul' ? 'Dipukul' : item.category === 'petik' ? 'Dipetik' : item.category === 'tiup' ? 'Ditiup' : 'Digesek';
+        quizQuestions.push({ item, correct: correctWay, category: item.category });
+      });
+      renderQuiz();
+    }
+
+    function renderQuiz() {
+      const area = document.getElementById('content-area');
+      if (currentQuizIndex >= quizQuestions.length) {
+        area.innerHTML = `
+          <div class="text-center animate-bounce-in bg-white rounded-3xl p-8 shadow-xl max-w-md mx-auto" style="border: 4px solid #FFD700;">
+            <div class="text-6xl mb-4">🏆</div>
+            <h2 class="text-2xl font-extrabold mb-2" style="font-family: 'Baloo 2', cursive; color: #FF6B35;">Kuis Selesai!</h2>
+            <p class="text-lg font-bold mb-4" style="color: #7B68EE;">Skor kamu: ⭐ ${score}</p>
+            <button onclick="score=0;updateScore();startQuiz();" class="rounded-full px-6 py-3 text-white font-bold text-lg shadow-lg hover:shadow-xl transition-shadow" style="background: linear-gradient(135deg, #FF6B35, #E91E90);">
+              🔄 Main Lagi
+            </button>
+          </div>
+        `;
+        launchConfetti();
+        return;
+      }
+
+      const q = quizQuestions[currentQuizIndex];
+      quizAnswered = false;
+      const options = ['Dipukul', 'Dipetik', 'Ditiup', 'Digesek'].sort(() => Math.random() - 0.5);
+      const emojis = { 'Dipukul': '🖐️', 'Dipetik': '🤏', 'Ditiup': '💨', 'Digesek': '🎻' };
+      const colors = { 'Dipukul': '#FF6B35', 'Dipetik': '#7B68EE', 'Ditiup': '#2ECC71', 'Digesek': '#E91E90' };
+
+      let html = `
+        <div class="max-w-lg mx-auto animate-slide-up">
+          <div class="text-center mb-3">
+            <span class="bg-white rounded-full px-4 py-1 font-bold text-sm shadow" style="color: #F39C12; border: 2px solid #F39C12;">
+              Soal ${currentQuizIndex + 1} dari ${quizQuestions.length}
+            </span>
+          </div>
+          <div class="bg-white rounded-3xl p-6 shadow-xl text-center" style="border: 4px solid ${instruments[q.category].color};">
+            <div class="text-7xl mb-3 animate-float">${q.item.emoji}</div>
+            <h3 class="text-2xl font-extrabold mb-1" style="font-family: 'Baloo 2', cursive; color: ${instruments[q.category].color};">
+              ${q.item.name}
+            </h3>
+            <p class="text-sm font-semibold mb-2" style="color: #888;">Dengarkan bunyinya dulu! 👇</p>
+            <button onclick="playSound('${q.category}','${q.item.id}')" class="rounded-full px-5 py-2 text-white font-bold shadow-md mb-4 hover:shadow-lg transition-shadow" style="background: ${instruments[q.category].color};">
+              🔊 Dengarkan Bunyi
+            </button>
+            <p class="text-base font-bold mb-4" style="color: #555;">Bagaimana cara memainkan alat musik ini?</p>
+            <div class="grid grid-cols-2 gap-3">
+      `;
+      options.forEach(opt => {
+        html += `
+          <button class="option-btn rounded-2xl px-4 py-4 font-bold text-white text-base shadow-md"
+                  style="background: ${colors[opt]};"
+                  onclick="checkQuizAnswer(this, '${opt}', '${q.correct}')">
+            ${emojis[opt]} ${opt}
+          </button>
+        `;
+      });
+      html += `</div><div id="quiz-feedback" class="text-center mt-4 font-bold"></div></div></div>`;
+      area.innerHTML = html;
+    }
+
+    function checkQuizAnswer(btn, selected, correct) {
+      if (quizAnswered) return;
+      quizAnswered = true;
+      const fb = document.getElementById('quiz-feedback');
+      if (selected === correct) {
+        btn.classList.add('correct');
+        btn.style.boxShadow = '0 0 25px rgba(46,204,113,0.7)';
+        fb.innerHTML = '<span class="text-lg" style="color: #2ECC71;">✅ Benar! Pintar sekali! 🌟</span>';
+        playCorrectSound();
+        score++;
+        updateScore();
+      } else {
+        btn.classList.add('wrong');
+        btn.style.background = '#ccc';
+        fb.innerHTML = `<span class="text-lg" style="color: #E74C3C;">❌ Jawabannya: ${correct}</span>`;
+        playWrongSound();
+      }
+      setTimeout(() => {
+        currentQuizIndex++;
+        renderQuiz();
+      }, 2000);
+    }
+
+    // ─── Confetti ───
+    function launchConfetti() {
+      const colors = ['#FF6B35', '#7B68EE', '#2ECC71', '#E91E90', '#FFD700', '#00BFFF'];
+      for (let i = 0; i < 40; i++) {
+        const el = document.createElement('div');
+        el.className = 'confetti-piece';
+        el.style.background = colors[Math.floor(Math.random() * colors.length)];
+        el.style.left = Math.random() * 100 + '%';
+        el.style.top = '-10px';
+        el.style.borderRadius = Math.random() > 0.5 ? '50%' : '2px';
+        el.style.width = (6 + Math.random() * 8) + 'px';
+        el.style.height = (6 + Math.random() * 8) + 'px';
+        document.body.appendChild(el);
+        const destX = (Math.random() - 0.5) * 300;
+        const destY = window.innerHeight * (0.5 + Math.random() * 0.5);
+        const dur = 1000 + Math.random() * 1500;
+        el.animate([
+          { transform: 'translate(0,0) rotate(0deg)', opacity: 1 },
+          { transform: `translate(${destX}px, ${destY}px) rotate(${360 + Math.random()*360}deg)`, opacity: 0 }
+        ], { duration: dur, easing: 'cubic-bezier(0.25,0.46,0.45,0.94)' }).onfinish = () => el.remove();
+      }
+    }
+
+    // ─── Toast ───
+    function showToast(msg, color) {
+      const t = document.getElementById('feedback-toast');
+      t.textContent = msg;
+      t.style.background = color;
+      t.classList.remove('hidden');
+      setTimeout(() => t.classList.add('hidden'), 2000);
+    }
+
+    // ─── Element SDK ───
+    const defaultConfig = {
+      app_title: 'Mengenal Jenis Bunyi',
+      subtitle_text: 'Kelas 1 SD',
+      background_color: '#FFF9E6',
+      surface_color: '#FFFFFF',
+      text_color: '#444444',
+      primary_action_color: '#FF6B35',
+      secondary_action_color: '#7B68EE',
+      font_family: 'Baloo 2',
+      font_size: 16
+    };
+
+    function applyConfig(config) {
+      const title = document.getElementById('main-title');
+      const subtitle = document.getElementById('subtitle');
+      if (title) title.textContent = '🎵 ' + (config.app_title || defaultConfig.app_title) + ' 🎵';
+      if (subtitle) subtitle.textContent = config.subtitle_text || defaultConfig.subtitle_text;
+
+      const wrapper = document.getElementById('app-wrapper');
+      const bg = config.background_color || defaultConfig.background_color;
+      wrapper.style.background = `linear-gradient(135deg, ${bg} 0%, #FFE8F0 30%, #E8F4FD 60%, #F0FFF0 100%)`;
+
+      const font = config.font_family || defaultConfig.font_family;
+      const baseStack = 'Nunito, sans-serif';
+      document.body.style.fontFamily = `${font}, ${baseStack}`;
+      if (title) title.style.fontFamily = `${font}, cursive`;
+
+      const baseSize = config.font_size || defaultConfig.font_size;
+      if (title) title.style.fontSize = `${baseSize * 2}px`;
+      if (subtitle) subtitle.style.fontSize = `${baseSize}px`;
+
+      if (title) title.style.color = config.primary_action_color || defaultConfig.primary_action_color;
+      if (subtitle) subtitle.style.color = config.secondary_action_color || defaultConfig.secondary_action_color;
+    }
+
+    window.elementSdk.init({
+      defaultConfig,
+      onConfigChange: async (config) => { applyConfig(config); },
+      mapToCapabilities: (config) => ({
+        recolorables: [
+          { get: () => config.background_color || defaultConfig.background_color, set: (v) => { config.background_color = v; window.elementSdk.setConfig({ background_color: v }); } },
+          { get: () => config.surface_color || defaultConfig.surface_color, set: (v) => { config.surface_color = v; window.elementSdk.setConfig({ surface_color: v }); } },
+          { get: () => config.text_color || defaultConfig.text_color, set: (v) => { config.text_color = v; window.elementSdk.setConfig({ text_color: v }); } },
+          { get: () => config.primary_action_color || defaultConfig.primary_action_color, set: (v) => { config.primary_action_color = v; window.elementSdk.setConfig({ primary_action_color: v }); } },
+          { get: () => config.secondary_action_color || defaultConfig.secondary_action_color, set: (v) => { config.secondary_action_color = v; window.elementSdk.setConfig({ secondary_action_color: v }); } }
+        ],
+        borderables: [],
+        fontEditable: {
+          get: () => config.font_family || defaultConfig.font_family,
+          set: (v) => { config.font_family = v; window.elementSdk.setConfig({ font_family: v }); }
+        },
+        fontSizeable: {
+          get: () => config.font_size || defaultConfig.font_size,
+          set: (v) => { config.font_size = v; window.elementSdk.setConfig({ font_size: v }); }
+        }
+      }),
+      mapToEditPanelValues: (config) => new Map([
+        ['app_title', config.app_title || defaultConfig.app_title],
+        ['subtitle_text', config.subtitle_text || defaultConfig.subtitle_text]
+      ])
+    });
+
+    // ─── Init ───
+    renderCategory('pukul');
+    lucide.createIcons();
+  </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9ec74dbd37726d00',t:'MTc3NjIxNzg3MS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
